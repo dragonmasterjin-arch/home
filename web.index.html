@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 여기가 핵심 -->
+  <title>Hacked Site</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    #top-text {
+      position: fixed;
+      top: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 2rem; /* 모바일에서도 충분히 큼 */
+      font-weight: bold;
+      color: red;
+    }
+    #bottom-text {
+      position: fixed;
+      bottom: 5px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .floating {
+      position: absolute;
+      font-size: 1.5rem; /* 이모지/LOL 크기 */
+    }
+  </style>
+</head>
+<body>
+  <div id="top-text">⚠️ YOU ARE HACKED ⚠️</div>
+  <div id="bottom-text">This is not real</div>
+
+  <script>
+    function randomInt(max) {
+      return Math.floor(Math.random() * max);
+    }
+
+    function createFloating() {
+      const el = document.createElement('div');
+      el.className = 'floating';
+      const chars = ['LOL', '😈', '👾'];
+      el.textContent = chars[randomInt(chars.length)];
+      el.style.left = randomInt(window.innerWidth) + 'px';
+      el.style.top = randomInt(window.innerHeight) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
+    }
+
+    setInterval(createFloating, 300); // 더 자주 나오도록
+  </script>
+</body>
+</html>
